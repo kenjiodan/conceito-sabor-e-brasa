@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Sabor & Brasa — cozinha contemporânea. Conceito demonstrativo de restaurante fictício, com cardápio interativo, pedido e reserva na tela." />
+<link rel="icon" href="data:," />
+<title>Sabor &amp; Brasa — Cozinha Contemporânea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header id="header">
+  <div class="header-in">
+    <a class="logo" href="#inicio" aria-label="Sabor e Brasa — voltar ao início">
+      <span class="logo-mark" aria-hidden="true">S&amp;B</span>
+      <span class="logo-text">
+        <strong>Sabor &amp; Brasa</strong>
+        <span>Cozinha contemporânea</span>
+      </span>
+    </a>
+    <nav class="main" aria-label="Navegação principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#reserva">Reserva</a>
+      <a href="#faq">Perguntas</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartOpenBtn" type="button" aria-label="Abrir meu pedido">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a class="btn btn-ghost hide-mobile" href="#cardapio">Pedir</a>
+      <a class="btn btn-terra" href="#reserva">Reservar</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow reveal in">Cozinha contemporânea</span>
+        <h1 class="reveal in d1">O fogo acende.<br /><em>A mesa</em> <span class="terra">espera.</span></h1>
+        <p class="lead reveal in d2">Ingredientes da estação, brasa viva e técnica contemporânea em pratos feitos para compartilhar — no salão, numa reserva especial ou no conforto da sua casa.</p>
+        <div class="hero-ctas reveal in d3">
+          <a class="btn btn-terra" href="#cardapio">Ver o cardápio</a>
+          <a class="btn btn-ghost" href="#reserva">Reservar uma mesa</a>
+        </div>
+        <div class="hero-meta reveal in d3">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+            Ter a dom · almoço e jantar
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16M6 17a6 6 0 0 1 12 0M12 11V9M10 7h4"/></svg>
+            Delivery e retirada
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            Salão com reserva
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-art reveal in d2" aria-hidden="true">
+        <div class="arch">
+          <div class="arch-inner">
+            <svg viewBox="0 0 400 480" role="img" aria-label="Ilustração de um prato servido sob a chama da brasa">
+              <defs>
+                <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+                  <stop offset="0%" stop-color="#e8b96a" stop-opacity=".55"/>
+                  <stop offset="100%" stop-color="#e8b96a" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#c25a36"/>
+                  <stop offset="55%" stop-color="#e08a4e"/>
+                  <stop offset="100%" stop-color="#f2c879"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="480" fill="url(#glow)"/>
+              <g stroke="#c9a24b" stroke-opacity=".35" fill="none">
+                <circle cx="200" cy="215" r="150"/>
+                <circle cx="200" cy="215" r="118" stroke-dasharray="3 7"/>
+              </g>
+              <g class="flame">
+                <path d="M200 62c14 30 38 46 38 78a38 38 0 1 1-76 0c0-18 10-30 18-44 3 10 8 16 14 20-2-20 0-38 6-54Z" fill="url(#flameG)"/>
+                <path d="M200 118c7 12 16 19 16 32a16 16 0 1 1-32 0c0-13 9-20 16-32Z" fill="#f7e3b0"/>
+              </g>
+              <g>
+                <ellipse cx="200" cy="356" rx="128" ry="34" fill="#0a1d14"/>
+                <ellipse cx="200" cy="338" rx="132" ry="40" fill="#f7f0e1"/>
+                <ellipse cx="200" cy="336" rx="102" ry="29" fill="#e9dfc9"/>
+                <ellipse cx="200" cy="334" rx="76" ry="21" fill="#fbf7ec"/>
+                <path d="M150 332c18-14 44-18 66-10 16 6 26 14 34 10-8 12-30 18-54 16-24-2-40-8-46-16Z" fill="#a34828"/>
+                <path d="M162 326c16-9 38-11 56-5" stroke="#e08a63" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <g fill="#2e6b4c">
+                  <path d="M168 318c-8-12-4-24 6-30 4 12 2 24-6 30Z"/>
+                  <path d="M232 316c2-14 12-22 24-22-2 13-11 21-24 22Z"/>
+                  <path d="M204 312c-2-13 4-23 15-27 1 13-5 23-15 27Z"/>
+                </g>
+                <g fill="#c9a24b">
+                  <circle cx="182" cy="338" r="3.4"/><circle cx="214" cy="342" r="3"/><circle cx="236" cy="334" r="2.6"/>
+                </g>
+              </g>
+              <g stroke="#e3c98a" stroke-width="2.4" stroke-linecap="round" opacity=".85">
+                <path d="M66 300v74M58 300v20M74 300v20M58 320h16"/>
+                <path d="M334 300c-9 12-9 26 0 34v40"/>
+              </g>
+              <g fill="#e3c98a" opacity=".8">
+                <circle cx="92" cy="150" r="2.6"/><circle cx="316" cy="132" r="2.6"/>
+                <circle cx="104" cy="228" r="2"/><circle cx="304" cy="238" r="2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-badge">
+          <strong>Menu da estação</strong>
+          <span>Pratos autorais, da entrada à sobremesa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+  </div>
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow" style="color:var(--terra)">Cardápio</span>
+        <h2>Da brasa <em>para a mesa</em></h2>
+        <p>Escolha uma categoria, monte seu pedido tocando em “Adicionar” e veja o total na hora. Valores demonstrativos, só para você imaginar a experiência.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar cardápio por categoria" id="filters"></div>
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+      <p class="menu-note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span>Tem alguma restrição alimentar? Avise nas observações do pedido ou da reserva — a cozinha adapta o prato sempre que possível.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about on-dark" id="sobre">
+    <div class="wrap about-grid">
+      <div class="about-art reveal" aria-hidden="true">
+        <div class="frame">
+          <div class="frame-in">
+            <svg viewBox="0 0 400 470" role="img" aria-label="Ilustração do salão do restaurante com mesa posta e janela em arco">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f2c879"/>
+                  <stop offset="55%" stop-color="#e08a63"/>
+                  <stop offset="100%" stop-color="#c25a36"/>
+                </linearGradient>
+              </defs>
+              <path d="M70 440V190a130 130 0 0 1 260 0v250Z" fill="url(#sky)"/>
+              <circle cx="200" cy="205" r="46" fill="#fbf0d2"/>
+              <path d="M70 330c44-26 86-34 130-22s86 8 130-16v148H70Z" fill="#17382a"/>
+              <path d="M70 368c48-22 92-26 132-14s84 6 128-14v100H70Z" fill="#10291f"/>
+              <g stroke="#c9a24b" stroke-width="3" fill="none" opacity=".9">
+                <path d="M70 440V190a130 130 0 0 1 260 0v250"/>
+                <path d="M200 60v380M70 250h260"/>
+              </g>
+              <g>
+                <rect x="118" y="392" width="164" height="10" rx="5" fill="#e3c98a"/>
+                <path d="M140 402v38M260 402v38" stroke="#e3c98a" stroke-width="6" stroke-linecap="round"/>
+                <ellipse cx="200" cy="388" rx="42" ry="9" fill="#f7f0e1"/>
+                <path d="M200 352c6 10 14 15 14 25a14 14 0 1 1-28 0c0-10 8-15 14-25Z" fill="#f2c879"/>
+                <path d="M146 392v-26M140 366h12M254 392v-26M248 366h12" stroke="#f7f0e1" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g fill="#2e6b4c">
+                <path d="M52 440c-4-40 8-72 34-92 6 38-6 70-34 92Z"/>
+                <path d="M348 440c4-40-8-72-34-92-6 38 6 70 34 92Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-head reveal" style="margin-bottom:0">
+          <span class="eyebrow">Nossa casa</span>
+          <h2>Tradição do fogo, <em>olhar contemporâneo</em></h2>
+          <p>O Sabor &amp; Brasa nasceu da vontade de reunir gente em volta da mesa. Aqui, cada prato passa pela brasa ou nasce dela — com ingredientes frescos, produtores locais e o tempo certo de cada preparo.</p>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <span class="num">01</span>
+            <div>
+              <h3>Fogo vivo, todos os dias</h3>
+              <p>A brasa é acesa cedo e cuidada o dia inteiro. É ela que dá o defumado suave e a crosta perfeita às carnes, peixes e legumes.</p>
+            </div>
+          </div>
+          <div class="pillar reveal d1">
+            <span class="num">02</span>
+            <div>
+              <h3>Ingredientes da estação</h3>
+              <p>O cardápio muda com a feira: frutas, ervas e pescados no auge do sabor, comprados de pequenos produtores da região.</p>
+            </div>
+          </div>
+          <div class="pillar reveal d2">
+            <span class="num">03</span>
+            <div>
+              <h3>Mesa para celebrar</h3>
+              <p>Do almoço tranquilo ao jantar de aniversário, o salão foi pensado para encontros sem pressa — e a reserva garante o seu lugar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section class="reserve" id="reserva">
+    <div class="wrap reserve-grid">
+      <div class="reserve-info">
+        <div class="section-head reveal" style="margin-bottom:0">
+          <span class="eyebrow" style="color:var(--terra)">Reservas</span>
+          <h2>Guarde seu lugar <em>à mesa</em></h2>
+          <p>Preencha ao lado e veja a confirmação na tela em segundos. Para grupos acima de 10 pessoas ou eventos, conte pra gente nas observações.</p>
+        </div>
+        <dl class="hours reveal d1">
+          <div><dt>Terça a sexta</dt><dd>11h30–15h · 18h–23h</dd></div>
+          <div><dt>Sábado</dt><dd>12h–23h30</dd></div>
+          <div><dt>Domingo</dt><dd>12h–17h</dd></div>
+          <div><dt>Segunda</dt><dd>Fechado — dia de descanso da brasa</dd></div>
+        </dl>
+      </div>
+
+      <div class="card" id="reserveCard">
+        <form id="reserveForm" novalidate>
+          <h3>Reservar uma mesa</h3>
+          <p class="sub">Leva menos de um minuto. Você confere tudo antes de confirmar.</p>
+          <div class="form-grid">
+            <div class="field" id="f-name">
+              <label for="rName">Seu nome</label>
+              <input id="rName" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" />
+              <span class="error">Conte pra gente o seu nome (pelo menos 2 letras).</span>
+            </div>
+            <div class="field" id="f-whats">
+              <label for="rWhats">WhatsApp</label>
+              <input id="rWhats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000" />
+              <span class="error">Digite um WhatsApp válido, com DDD.</span>
+            </div>
+            <div class="two">
+              <div class="field" id="f-date">
+                <label for="rDate">Data</label>
+                <input id="rDate" name="data" type="date" />
+                <span class="error">Escolha uma data de hoje em diante.</span>
+              </div>
+              <div class="field" id="f-time">
+                <label for="rTime">Horário</label>
+                <select id="rTime" name="horario">
+                  <option value="">Selecione</option>
+                  <optgroup label="Almoço">
+                    <option>11h30</option><option>12h00</option><option>12h30</option>
+                    <option>13h00</option><option>13h30</option><option>14h00</option>
+                  </optgroup>
+                  <optgroup label="Jantar">
+                    <option>18h00</option><option>18h30</option><option>19h00</option>
+                    <option>19h30</option><option>20h00</option><option>20h30</option>
+                    <option>21h00</option><option>21h30</option><option>22h00</option>
+                  </optgroup>
+                </select>
+                <span class="error">Escolha um horário.</span>
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label id="peopleLabel">Nº de pessoas</label>
+                <div class="stepper" role="group" aria-labelledby="peopleLabel">
+                  <button type="button" id="peopleMinus" aria-label="Diminuir número de pessoas">−</button>
+                  <output id="peopleOut" aria-live="polite">2 pessoas</output>
+                  <button type="button" id="peoplePlus" aria-label="Aumentar número de pessoas">+</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rOccasion">Ocasião <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(opcional)</span></label>
+                <select id="rOccasion" name="ocasiao">
+                  <option value="">Só um bom jantar</option>
+                  <option>Aniversário</option>
+                  <option>Encontro a dois</option>
+                  <option>Família</option>
+                  <option>Trabalho</option>
+                  <option>Outra celebração</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="rNotes">Observações <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(opcional)</span></label>
+              <textarea id="rNotes" name="observacoes" placeholder="Mesa perto da janela, cadeira de bebê, alguma restrição alimentar…"></textarea>
+            </div>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-terra" type="submit">Confirmar reserva</button>
+            <p class="demo-note">Demonstração: a confirmação aparece só nesta tela, nada é enviado.</p>
+          </div>
+        </form>
+        <div id="reserveSuccess" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow" style="color:var(--terra)">Perguntas frequentes</span>
+        <h2>Antes de <em>sentar à mesa</em></h2>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="#inicio" aria-label="Sabor e Brasa — voltar ao início" style="margin:0">
+          <span class="logo-mark" aria-hidden="true">S&amp;B</span>
+          <span class="logo-text">
+            <strong>Sabor &amp; Brasa</strong>
+            <span>Cozinha contemporânea</span>
+          </span>
+        </a>
+        <p>Uma casa de cozinha contemporânea movida a fogo, ingredientes da estação e mesas cheias de conversa boa.</p>
+        <p style="margin-top:16px">Rua das Palmeiras, 123 — endereço fictício, só para demonstração.</p>
+      </div>
+      <div>
+        <h4>Navegue</h4>
+        <ul>
+          <li><a href="#cardapio">Cardápio e pedido</a></li>
+          <li><a href="#sobre">Sobre a casa</a></li>
+          <li><a href="#reserva">Reservar uma mesa</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horários</h4>
+        <ul>
+          <li><span>Terça a sexta</span><span>11h30–15h · 18h–23h</span></li>
+          <li><span>Sábado</span><span>12h–23h30</span></li>
+          <li><span>Domingo</span><span>12h–17h</span></li>
+          <li><span>Segunda</span><span>Fechado</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="demo-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        Conceito demonstrativo — negócio fictício
+      </span>
+      <span>Cardápio, preços e horários ilustrativos. Nenhum pedido ou reserva é enviado.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Barra do pedido -->
+<div class="cart-bar" id="cartBar" hidden>
+  <button type="button" id="cartBarBtn">
+    <span>Ver meu pedido <span class="count" id="cartBarCount">0 itens</span></span>
+    <span id="cartBarTotal">R$ 0,00</span>
+  </button>
+</div>
+
+<!-- Gaveta do pedido -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <h3 id="drawerTitle">Seu pedido</h3>
+      <p>Confira os itens e o total antes de confirmar.</p>
+    </div>
+    <button class="close-btn" id="drawerClose" type="button" aria-label="Fechar pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" aria-live="polite" id="cartLive"></p>
+
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
